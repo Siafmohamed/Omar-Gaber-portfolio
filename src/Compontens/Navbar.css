@@ -1,0 +1,724 @@
+/* Navbar uses the same background as the rest of the page sections */
+:root {
+  /* if you don't already have --navbar-bg, set it to match --bg-color for light */
+  --navbar-bg: var(--bg-color);
+  --navbar-border: var(--border-color);
+  --nav-links: var(--text-color);
+  /* Add smooth transitions for all theme-related properties */
+  --theme-transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Dark theme override (if ThemeProvider sets data-theme="dark") */
+[data-theme="dark"] {
+  --navbar-bg: #0f172a;
+  --navbar-border: #334155;
+  --nav-links: #ffffff; /* White color for nav links in dark mode */
+  /* Add smooth transitions for all theme-related properties */
+  --theme-transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.navbar_dark 
+{
+  background-color: #0f172a;
+  color:white;
+}
+.navbar_dark.{
+
+}
+/* Apply to navbar and mobile menu */
+.navbar {
+  background: var(--navbar-bg);
+  border-bottom-color: var(--navbar-border);
+  transition: background var(--theme-transition), border-color var(--theme-transition);
+}
+
+/* mobile menu should match too */
+.mobile-menu {
+  background: var(--navbar-bg);
+  transition: background var(--theme-transition);
+}
+
+/* ensure hamburger and nav link colors use the nav vars you defined */
+.hamburger span {
+  background: var(--hamburger-color, currentColor);
+  transition: background var(--theme-transition), opacity var(--theme-transition);
+}
+
+.nav-link,
+.brand,
+.brand-text,
+.contact-btn,
+.icon-btn,
+.mobile-nav-link,
+.mobile-nav-dropdown-toggle {
+  color: var(--nav-links); /* Use the CSS variable for nav link color */
+  transition: color var(--theme-transition), background-color var(--theme-transition), border-color var(--theme-transition);
+}
+
+/* If you use a translucent navbar (backdrop-filter), keep it but use same bg */
+.navbar {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  /* if you want slight transparency while matching bg color: */
+  /* background: color-mix(in srgb, var(--navbar-bg) 90%, transparent); */
+}
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 1rem 0;
+  transition: all var(--transition-normal), background var(--theme-transition), border-color var(--theme-transition);
+  font-family: var(--font-family);
+  background: var(--navbar-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: var(--navbar-shadow);
+}
+
+.navbar.scrolled {
+  padding: 0.75rem 0;
+  box-shadow: var(--navbar-shadow);
+}
+
+.nav-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+/* Brand Styles */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--text-color);
+  transition: all 0.3s ease, color var(--theme-transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.brand::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.brand:hover::before {
+  left: 100%;
+}
+
+.brand-icon {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--primary-color) 0%, #8b5cf6 100%);
+  border-radius: 12px;
+  background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #10b981 100%);
+  font-weight: 700;
+  font-size: 0.875rem;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 12px var(--primary-color30);
+  transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+
+
+.brand-text {
+  letter-spacing: -0.5px;
+  position: relative;
+}
+
+/* Navigation Links */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+}
+
+.nav-link {
+  padding: 0.5rem 1rem;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.9375rem;
+  color: var(--nav-links); /* Use the CSS variable for nav link color */
+  border-radius: 8px;
+  transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55), color var(--theme-transition), background-color var(--theme-transition);
+  position: relative;
+  overflow: hidden;
+  margin-right:20px ;
+}
+
+.nav-link::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.nav-link:hover::before {
+  left: 100%;
+}
+
+.nav-link:hover {
+  color: var(--primary-color);
+  background: var(--primary-color10);
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
+}
+
+.nav-link.active {
+  color: var(--primary-color);
+  background: var(--primary-color10);
+}
+
+/* Action Buttons */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.contact-btn {
+  padding: 0.625rem 1.5rem;
+  background: blue
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  border-radius: 10px;
+  transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55), background-color var(--theme-transition), color var(--theme-transition);
+  box-shadow: 0 4px 12px var(--primary-color20);
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.6s ease;
+}
+
+
+
+
+
+/* Theme Toggle Button - Enhanced styling */
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: var(--button-bg);
+  color: var(--text-secondary);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color var(--theme-transition), color var(--theme-transition), border-color var(--theme-transition);
+  font-weight: 600;
+  font-size: 0.8125rem;
+  border: 1px solid var(--border-color);
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.icon-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.icon-btn:hover::before {
+  left: 100%;
+}
+
+.icon-btn:hover {
+  background: var(--button-hover-bg);
+  color: var(--primary-color);
+  border-color: var(--primary-color20);
+  transform: translateY(-3px) scale(1.1);
+  box-shadow: 0 6px 15px rgba(59, 130, 246, 0.2);
+}
+
+/* Theme Toggle Specific Styling */
+.icon-btn.theme-toggle {
+  width: auto;
+  padding: 0 12px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  gap: 6px;
+}
+
+.icon-btn.theme-toggle:hover {
+  transform: translateY(-3px);
+}
+
+.lang-btn {
+  min-width: 52px;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Arabic text in language button */
+.lang-btn.arabic-text {
+  font-family: 'Cairo', sans-serif;
+}
+
+/* Mobile Menu Toggle - Added colored background */
+.menu-toggle {
+  width: 40px;
+  height: 40px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: #000000; /* Black background */
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.3s ease;
+  border-radius: 8px; /* Slightly rounded corners */
+}
+
+.menu-toggle:hover {
+  transform: rotate(90deg);
+  background: #333333; /* Darker gray on hover */
+}
+
+.hamburger {
+  width: 22px;
+  height: 16px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.hamburger span {
+  width: 100%;
+  height: 2px;
+  background: #ffffff; /* White color for better contrast on black */
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+.hamburger.active span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Mobile Menu */
+.mobile-menu {
+  position: fixed;
+  top: 72px;
+  left: 0;
+  right: 0;
+  max-height: 0;
+  overflow: hidden;
+  background: var(--navbar-bg); /* Use navbar background variable */
+  backdrop-filter: blur(20px); /* Enhanced blur effect */
+  -webkit-backdrop-filter: blur(20px); /* For Safari support */
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1), background-color var(--theme-transition);
+  z-index: 999;
+  border-radius: 0 0 20px 20px; /* Rounded bottom corners */
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.mobile-menu.open {
+  max-height: 80vh;
+  border-bottom: 1px solid var(--border-color);
+  overflow-y: auto;
+}
+
+.mobile-nav-links {
+  list-style: none;
+  padding: 1.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.mobile-nav-item {
+  position: relative;
+}
+
+.mobile-nav-link {
+  display: block;
+  padding: 0.875rem 1rem;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1rem;
+  color: var(--nav-links); /* Use navbar links color */
+  border-radius: 10px;
+  transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55), color var(--theme-transition), background-color var(--theme-transition);
+  position: relative;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.05); /* Slight blurred background */
+  margin-bottom: 0.25rem;
+}
+
+.mobile-nav-link::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.mobile-nav-link:hover::before {
+  left: 100%;
+}
+
+.mobile-nav-link:hover {
+  background: var(--primary-color10);
+  color: var(--primary-color);
+  transform: translateX(8px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
+}
+
+/* Mobile Dropdown Toggle */
+.mobile-nav-dropdown-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.875rem 1rem;
+  background: rgba(255, 255, 255, 0.05); /* Slight blurred background */
+  border: none;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1rem;
+  color: var(--nav-links); /* Use navbar links color */
+  border-radius: 10px;
+  transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55), color var(--theme-transition), background-color var(--theme-transition);
+  cursor: pointer;
+  font-family: inherit;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 0.25rem;
+}
+
+.mobile-nav-dropdown-toggle::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.mobile-nav-dropdown-toggle:hover::before {
+  left: 100%;
+}
+
+.mobile-nav-dropdown-toggle:hover {
+  background: var(--primary-color10);
+  color: var(--primary-color);
+  transform: translateX(8px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
+}
+
+.mobile-nav-dropdown-toggle[aria-expanded="true"] {
+  background: var(--primary-color10);
+  color: var(--primary-color);
+}
+
+.dropdown-arrow {
+  transition: transform 0.3s ease, color var(--theme-transition);
+  margin-left: 0.5rem;
+  color: var(--nav-links); /* Match arrow color to text */
+}
+
+.dropdown-arrow.rotated {
+  transform: rotate(180deg);
+}
+
+/* Mobile Dropdown */
+.mobile-dropdown {
+  max-height: 0;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  margin-top: 0.5rem;
+}
+
+.mobile-dropdown.open {
+  max-height: 300px;
+}
+
+.mobile-dropdown-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  background: rgba(255, 255, 255, 0.1); /* Light blurred background */
+  backdrop-filter: blur(10px); /* Enhanced blur effect */
+  -webkit-backdrop-filter: blur(10px); /* For Safari support */
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.mobile-dropdown-link {
+  display: block;
+  padding: 0.75rem 1.5rem;
+  text-decoration: none;
+  font-weight: 400;
+  font-size: 0.9rem;
+  color: var(--nav-links); /* Use navbar links color */
+  transition: all 0.2s ease, color var(--theme-transition), background-color var(--theme-transition);
+  border-bottom: 1px solid var(--border-color);
+  position: relative;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.05); /* Slight background for each item */
+}
+
+.mobile-dropdown-link::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.mobile-dropdown-link:hover::before {
+  left: 100%;
+}
+
+.mobile-dropdown-link:hover {
+  background: rgba(59, 130, 246, 0.15); /* Blue tint on hover */
+  color: var(--primary-color);
+  padding-left: 2rem;
+  transform: translateX(5px);
+}
+
+.mobile-dropdown-list li:last-child .mobile-dropdown-link {
+  border-bottom: none;
+}
+
+.mobile-contact {
+  margin-top: 0.5rem;
+  background: linear-gradient(135deg, var(--primary-color) 0%, #8b5cf6 100%) !important;
+  color: white !important;
+  text-align: center;
+  font-weight: 600;
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  backdrop-filter: blur(5px); /* Subtle blur effect */
+  -webkit-backdrop-filter: blur(5px); /* For Safari support */
+  transition: background var(--theme-transition), color var(--theme-transition);
+}
+
+.mobile-contact::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.6s ease;
+}
+
+.mobile-contact:hover::before {
+  left: 100%;
+}
+
+.mobile-contact:hover {
+  color: white !important;
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 6px 16px var(--primary-color40);
+}
+
+/* Responsive Design - Following project responsive design implementation */
+.desktop-only {
+  display: flex;
+}
+
+.mobile-only {
+  display: none;
+}
+
+/* Tablet breakpoint */
+@media (max-width: 1024px) {
+  .nav-links {
+    gap: 0.25rem;
+  }
+
+  .nav-link {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+  }
+
+  .contact-btn {
+    padding: 0.5rem 1.25rem;
+    font-size: 0.875rem;
+  }
+}
+
+/* Mobile breakpoint */
+@media (max-width: 768px) {
+  .desktop-only {
+    display: none;
+  }
+
+  .mobile-only {
+    display: flex;
+  }
+
+  .nav-container {
+    padding: 0 1.5rem;
+  }
+
+  .brand {
+    font-size: 1.125rem;
+  }
+
+  .brand-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 0.8125rem;
+  }
+
+  .mobile-nav-links {
+    padding: 1.25rem 1.5rem;
+  }
+
+  .mobile-menu.open {
+    max-height: 70vh;
+  }
+}
+
+/* Small mobile breakpoint */
+@media (max-width: 480px) {
+  .nav-container {
+    padding: 0 1rem;
+  }
+  
+  .mobile-nav-links {
+    padding: 1rem;
+  }
+  
+  .mobile-nav-link,
+  .mobile-nav-dropdown-toggle {
+    padding: 0.75rem 0.75rem;
+    font-size: 0.95rem;
+  }
+  
+  .mobile-dropdown-link {
+    padding: 0.625rem 1.25rem;
+    font-size: 0.85rem;
+  }
+  
+  .mobile-menu.open {
+    max-height: 60vh;
+  }
+}
+
+/* RTL Support */
+.navbar[dir="rtl"] .nav-links,
+.navbar[dir="rtl"] .nav-actions {
+  flex-direction: row-reverse;
+}
+
+.navbar[dir="rtl"] .brand {
+  flex-direction: row-reverse;
+}
+
+.navbar[dir="rtl"] .nav-container {
+  direction: rtl;
+}
+
+.navbar[dir="rtl"] .mobile-nav-links {
+  text-align: right;
+}
+
+.navbar[dir="rtl"] .mobile-nav-dropdown-toggle {
+  flex-direction: row-reverse;
+}
+
+.navbar[dir="rtl"] .dropdown-arrow {
+  margin-left: 0;
+  margin-right: 0.5rem;
+}
+
+.navbar[dir="rtl"] .mobile-dropdown-link:hover {
+  padding-left: 1.5rem;
+  padding-right: 2rem;
+}
+
+.navbar[dir="rtl"] .mobile-nav-link:hover,
+.navbar[dir="rtl"] .mobile-nav-dropdown-toggle:hover {
+  transform: translateX(-8px);
+}
+
+.navbar[dir="rtl"] .mobile-dropdown-link:hover {
+  transform: translateX(-5px);
+}
+
+/* Arabic Font Support */
+.navbar[dir="rtl"] {
+  font-family: 'Cairo', sans-serif;
+}
+
+.navbar[dir="rtl"] .brand-text,
+.navbar[dir="rtl"] .nav-link,
+.navbar[dir="rtl"] .contact-btn,
+.navbar[dir="rtl"] .mobile-nav-link,
+.navbar[dir="rtl"] .mobile-nav-dropdown-toggle,
+.navbar[dir="rtl"] .mobile-dropdown-link {
+  font-family: 'Cairo', sans-serif;
+}
+
+/* Keep English elements in Inter font even in RTL mode */
+.navbar[dir="rtl"] .brand-icon,
+.navbar[dir="rtl"] .lang-btn {
+  font-family: 'Inter', sans-serif;
+}
